@@ -1,0 +1,27 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: dark; }
+
+html, body { background: #0A0E17; overflow-x: hidden; }
+body {
+  color: #E6ECF5;
+  background-image:
+    radial-gradient(60rem 40rem at 15% -10%, rgba(255,94,58,.10), transparent 60%),
+    radial-gradient(50rem 40rem at 100% 0%, rgba(45,212,191,.10), transparent 55%);
+  background-attachment: fixed;
+}
+
+.text-fire {
+  background: linear-gradient(92deg, #FF5E3A 0%, #FFB020 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+
+/* Thin scrollbars inside code/resume panels */
+.scroll-slim::-webkit-scrollbar { width: 8px; height: 8px; }
+.scroll-slim::-webkit-scrollbar-thumb { background: #24344B; border-radius: 999px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
