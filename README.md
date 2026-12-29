@@ -5,7 +5,7 @@ resume and a target job description, pick an action, and get an instant ATS matc
 score, a tailored CV with highlighted changes, or a generated interview set.
 
 ## Stack
-- Next.js 14 (App Router) · React 18 · TypeScript
+- Next.js 16 (App Router) · React 18 · TypeScript
 - Tailwind CSS · Lucide React icons
 - Backend automation: n8n webhook → OpenAI → Gmail → Supabase
 
@@ -16,9 +16,8 @@ npm run dev
 ```
 Open http://localhost:3000
 
-`.env.local` is already set to your n8n production webhook URL, so it works
-immediately while n8n runs on the same machine and the workflow is **Active**.
-Leave the URL blank to run on mock data instead.
+Without any setup it runs on sample data. To use your own workflow, copy
+`.env.local.example` to `.env.local` and set your n8n webhook URL.
 
 ## Responsive
 Layout is fluid and tested from ~360px phones up to desktop: the hero, form,
@@ -34,7 +33,7 @@ publishing you must give n8n a PUBLIC url.
 ### Step 1 — Expose n8n publicly (pick one)
 - **Quickest (free, for demos):** install ngrok, then run `ngrok http 5678`.
   It prints a public URL like `https://ab12.ngrok-free.app`. Your webhook becomes
-  `https://ab12.ngrok-free.app/webhook/82815e3a-aad2-4dbc-91d7-b271c762240c`.
+  `https://ab12.ngrok-free.app/webhook/<your-id>`.
 - **Permanent:** use n8n Cloud, or host n8n on a server/VPS with its own domain.
 
 Keep n8n running and the workflow **Active** for the public URL to respond.
@@ -46,11 +45,11 @@ Keep n8n running and the workflow **Active** for the public URL to respond.
    - Name: `NEXT_PUBLIC_N8N_WEBHOOK_URL`
    - Value: your PUBLIC n8n webhook URL from Step 1
    (`NEXT_PUBLIC_` vars are baked in at build time — set it before deploying.)
-4. Deploy. You'll get a public URL like `https://careerpulse-ai.vercel.app`.
+4. Deploy. You'll get a public URL like `https://your-app.vercel.app`.
 
 ### Step 3 — Allow the new origin in n8n (CORS)
 In the n8n **Webhook** node → Options → **Allowed Origins (CORS)**, set it to your
-Vercel domain (e.g. `https://careerpulse-ai.vercel.app`) or `*`. Save, re-activate.
+Vercel domain (e.g. `https://your-app.vercel.app`) or `*`. Save, re-activate.
 
 That's it — your published site now talks to your live n8n workflow.
 
